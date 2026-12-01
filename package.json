@@ -1,0 +1,18 @@
+{
+  "name": "monsoon-planimeter",
+  "version": "1.0.0",
+  "description": "G1515: Monsoon Planimeter — Trace-driven terrace-sluice strategy game on HTML5 Canvas",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python -m http.server 8080"
+  },
+  "keywords": [
+    "html5-canvas",
+    "strategy-game",
+    "planimeter",
+    "monsoon"
+  ],
+  "author": "gmathishree",
+  "license": "MIT"
+}

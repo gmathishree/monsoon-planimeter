@@ -177,6 +177,16 @@ export function attachInputController(canvas, getState, actions) {
       }
     }
 
+    const btns = state.hud.buttonRects || {};
+    const ov = state.hud.overlayButtons || {};
+    const overButton =
+      hitRect(btns.level1, x, y) ||
+      hitRect(btns.level2, x, y) ||
+      hitRect(btns.restart, x, y) ||
+      hitRect(btns.mute, x, y) ||
+      (state.phase !== GAME_PHASE.PLAYING && (hitRect(ov.primary, x, y) || hitRect(ov.secondary, x, y)));
+    canvas.style.cursor = overButton || state.hud.hoverSwitchId ? 'pointer' : 'crosshair';
+
     if (pointerDown && state.phase === GAME_PHASE.PLAYING && state.hud.hoverVertex) {
       const hv = state.hud.hoverVertex;
       const dx = hv.gx - state.wheel.gx;

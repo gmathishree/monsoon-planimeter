@@ -53,6 +53,35 @@ export function renderPlanimeterLayer(ctx, state) {
 
   ctx.save();
 
+  // 0. Guided Level 1 starter outline & pulsing target beacon
+  if (state.isGuided && hud.guidedTarget) {
+    const gt = hud.guidedTarget;
+    const pulseAlpha = 0.35 + 0.3 * Math.sin(elapsed * 4);
+    if (gt.sampleBox) {
+      const sb = gt.sampleBox;
+      const topLeft = toScreen(metrics, sb.x, sb.y);
+      ctx.save();
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = `rgba(75, 227, 154, ${pulseAlpha})`;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(
+        topLeft.x,
+        topLeft.y,
+        sb.w * metrics.cellSize,
+        sb.h * metrics.cellSize
+      );
+      ctx.restore();
+    }
+    const gp = toScreen(metrics, gt.gx, gt.gy);
+    ctx.save();
+    ctx.strokeStyle = `rgba(255, 212, 102, ${pulseAlpha + 0.25})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(gp.x, gp.y, 22 + Math.sin(elapsed * 5) * 3, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   // 1. Completed locked node polygons
   for (const node of nodes) {
     if (!node.completed || !node.enclosedPolygon) continue;

@@ -27,11 +27,52 @@ export function createGameSession({
 } = {}) {
   let state = createLevelState(getLevelConfig(initialLevel), { startPhase });
   updateSurveyBeams(state);
+  updateGuidedHints(state);
+
+  function updateGuidedHints(targetState) {
+    if (!targetState.isGuided) {
+      targetState.hud.guidedTarget = null;
+      return;
+    }
+
+    const nodeA = targetState.nodes[0];
+    const nodeB = targetState.nodes[1];
+    const sw1 = targetState.switches[0];
+
+    if (nodeA && !nodeA.completed) {
+      targetState.hud.hintText =
+        'Guided 1/3: From Node A (2,2), trace a 3×2 loop (6 sq) and return to Node A to lock.';
+      targetState.hud.guidedTarget = {
+        gx: nodeA.gx,
+        gy: nodeA.gy,
+        sampleBox: { x: 2, y: 2, w: 3, h: 2 },
+      };
+    } else if (nodeB && !nodeB.beamAligned && sw1) {
+      targetState.hud.hintText =
+        'Guided 2/3: Move to Switch S1 (5,3) and press Space (or click S1) to rotate M1 by 45°.';
+      targetState.hud.guidedTarget = {
+        gx: sw1.gx,
+        gy: sw1.gy,
+        sampleBox: null,
+      };
+    } else if (nodeB && !nodeB.completed) {
+      targetState.hud.hintText =
+        'Guided 3/3: Beam aligned! Move to Node B (7,5) and trace a 2×2 loop (4 sq) to finish.';
+      targetState.hud.guidedTarget = {
+        gx: nodeB.gx,
+        gy: nodeB.gy,
+        sampleBox: { x: 7, y: 5, w: 2, h: 2 },
+      };
+    } else {
+      targetState.hud.guidedTarget = null;
+    }
+  }
 
   function loadLevel(levelId, phase = GAME_PHASE.PLAYING) {
     const keepMuted = state.muted;
     state = createLevelState(getLevelConfig(levelId), { keepMuted, startPhase: phase });
     updateSurveyBeams(state);
+    updateGuidedHints(state);
     return state;
   }
 
@@ -79,6 +120,7 @@ export function createGameSession({
         PALETTE.emeraldExact
       );
       const nextPhase = evaluateWinLoseState(state);
+      updateGuidedHints(state);
       if (prevPhase === GAME_PHASE.PLAYING && nextPhase !== GAME_PHASE.PLAYING) {
         audio.playWin();
       }
@@ -92,6 +134,7 @@ export function createGameSession({
     const res = toggleSwitch(state, switchId);
     if (res.toggled) {
       audio.playSwitchAndMirror();
+      updateGuidedHints(state);
       for (const rm of res.rotatedMirrors) {
         const m = state.mirrors.find((item) => item.id === rm.id);
         if (m) {

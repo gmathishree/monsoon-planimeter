@@ -90,7 +90,7 @@ export function updateRunoff(state, dt) {
       runoff.maxOverflow,
       runoff.overflow + floodedCellCount * 0.28 * runoff.surgeRate * dt
     );
-  } else if (runoff.overflow > 0) {
+  } else if (runoff.overflow > 0 && runoff.overflow < runoff.maxOverflow) {
     runoff.overflow = Math.max(0, runoff.overflow - 0.65 * dt);
   }
 

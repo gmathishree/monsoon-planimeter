@@ -179,6 +179,24 @@ export function renderMirrorLayer(ctx, state) {
     ctx.textBaseline = 'middle';
     ctx.fillText(label, 0, radius + 10);
 
+    if (isHover) {
+      const controller = switches.find((sw) => sw.mirrorIds.includes(mirror.id));
+      const tip = controller
+        ? `Controlled by ${controller.label} (${controller.stepDelta > 0 ? '+45°' : '-45°'})`
+        : `${deg}° Mirror`;
+      ctx.font = 'bold 10px "Segoe UI", sans-serif';
+      const tipW = ctx.measureText(tip).width + 12;
+      ctx.fillStyle = 'rgba(10, 22, 19, 0.94)';
+      ctx.strokeStyle = mirror.color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(-tipW / 2, -radius - 22, tipW, 16, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = PALETTE.textPrimary;
+      ctx.fillText(tip, 0, -radius - 14);
+    }
+
     ctx.restore();
   }
 

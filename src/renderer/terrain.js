@@ -87,6 +87,13 @@ export function renderTerrain(ctx, state) {
         const cx = x + cellSize / 2;
         const cy = y + cellSize / 2;
         const pulse = 0.65 + 0.35 * Math.sin(elapsed * 4 + c);
+        const rippleFrac = (elapsed * 0.9 + c * 0.23) % 1;
+        ctx.strokeStyle = `rgba(126, 249, 255, ${(1 - rippleFrac) * 0.45})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, cellSize * (0.16 + 0.24 * rippleFrac), 0, Math.PI * 2);
+        ctx.stroke();
+
         ctx.strokeStyle = `rgba(75, 227, 154, ${0.45 + 0.35 * pulse})`;
         ctx.lineWidth = 2;
         ctx.beginPath();

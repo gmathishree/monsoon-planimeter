@@ -362,7 +362,7 @@ export function renderHud(ctx, state) {
   ctx.fillStyle = PALETTE.textPrimary;
   ctx.font = '10.5px "Segoe UI", sans-serif';
   ctx.fillText('WASD/Arrows: Trace  •  Space/E: Switch', padX + 10, hintBoxY + 84);
-  ctx.fillText('Esc: Clear Trace  •  R: Instant Restart', padX + 10, hintBoxY + 99);
+  ctx.fillText('Esc: Clear  •  P: Pause  •  R: Restart', padX + 10, hintBoxY + 99);
 
   ctx.restore();
 }

@@ -123,7 +123,7 @@ function buildLevel2() {
   for (let r = 0; r <= 7; r++) {
     tiles[r][11] = TILE_TYPE.SLUICE;
   }
-  for (let c = 5; c <= 13; c++) {
+  for (let c = 1; c <= 13; c++) {
     tiles[4][c] = TILE_TYPE.SLUICE;
   }
 

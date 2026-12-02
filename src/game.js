@@ -32,6 +32,22 @@ export function createGameSession({
   function updateGuidedHints(targetState) {
     if (!targetState.isGuided) {
       targetState.hud.guidedTarget = null;
+      const m3 = targetState.mirrors.find((m) => m.id === 'M3');
+      const m4 = targetState.mirrors.find((m) => m.id === 'M4');
+      const nodeB = targetState.nodes.find((n) => n.id === 'L2-B');
+      const nodeC = targetState.nodes.find((n) => n.id === 'L2-C');
+      const deflectorsAligned = m3 && m4 && m3.angleStep === 7 && m4.angleStep === 1;
+
+      if (!deflectorsAligned && targetState.runoff.overflow > 16) {
+        targetState.hud.hintText =
+          'Overflow rising! Toggle S3 (5,6) to rotate M3 & M4 45° and divert runoff into drains.';
+      } else if ((nodeB && !nodeB.beamAligned) || (nodeC && !nodeC.beamAligned)) {
+        targetState.hud.hintText =
+          'Toggle S1 (4,3) -> M1 45° for Node B, S2 (8,4) -> M2 225° for Node C, and S3 for runoff drains.';
+      } else {
+        targetState.hud.hintText =
+          'Beams & deflectors aligned! Reposition rapidly between sluice surges to lock remaining nodes.';
+      }
       return;
     }
 
@@ -181,6 +197,9 @@ export function createGameSession({
     const collision = checkRunoffCollisions(state, dt);
     if (collision.hitDroplet) {
       audio.playHit();
+    }
+    if (!state.isGuided) {
+      updateGuidedHints(state);
     }
 
     const prevPhase = state.phase;
